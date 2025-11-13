@@ -6,9 +6,9 @@ const PORT = 8005;
 
 app.post("/events", (req, res) => {
   const events = req.body;
-  axios.post("http://localhost:8000/events", events);
-  axios.post("http://localhost:8001/events", events);
-  axios.post("http://localhost:8002/events", events);
+  axios.post("http://localhost:8000/events", events); //snippet service
+  axios.post("http://localhost:8001/events", events); // comment service
+  axios.post("http://localhost:8002/events", events); // query service
 
   return res.status(200).json({});
 });
