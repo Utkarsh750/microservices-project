@@ -1,0 +1,18 @@
+import axios from "axios";
+import express from "express";
+
+const app = express();
+const PORT = 8005;
+
+app.post("/events", (req, res) => {
+  const events = req.body;
+  axios.post("http://localhost:8000/events", events);
+  axios.post("http://localhost:8001/events", events);
+  axios.post("http://localhost:8002/events", events);
+
+  return res.status(200).json({});
+});
+
+app.listen(PORT, () => {
+  console.log(`Server is liten at ${PORT}`);
+});
